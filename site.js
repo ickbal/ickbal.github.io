@@ -9,19 +9,19 @@ function setTheme(night) {
 setTheme(document.documentElement.dataset.theme === 'night')
 theme.onclick = () => setTheme(document.documentElement.dataset.theme !== 'night')
 
-function route() {
-  const target = document.getElementById(location.hash.slice(1))
-  const page = target?.closest('section') || one('#home')
-  document.querySelectorAll('section').forEach(s => s.hidden = s !== page)
-  document.querySelectorAll('nav a').forEach(a => {
-    if (a.hash === '#' + page.id) a.setAttribute('aria-current','page')
-    else a.removeAttribute('aria-current')
-  })
-  document.title = page.id === 'home' ? 'Iqbal Halizam — Software & Security Engineer' :
-    page.querySelector('h1').textContent + ' — Iqbal Halizam'
-  if (page.id !== 'home') window.parkGame()
-  window.scrollTo(0,0)
-  if (target?.matches('article')) target.scrollIntoView({block:'nearest'})
+function reveal() {
+  const article = document.getElementById(location.hash.slice(1))
+  const details = article?.querySelector(':scope > details')
+  if (details) details.open = true
+  if (article && article.id !== 'home') window.parkGame()
 }
-window.addEventListener('hashchange', route)
-route()
+window.addEventListener('hashchange',reveal)
+document.querySelectorAll('.bio a').forEach(a=>a.onclick=()=>{one(a.hash+' details').open=true})
+reveal()
+const links = [...document.querySelectorAll('nav a[href^="#"]')]
+function position() {
+  const current = links.filter(a => one(a.hash).getBoundingClientRect().top < innerHeight*.4).pop() || links[0]
+  links.forEach(a => a===current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'))
+}
+addEventListener('scroll',position,{passive:true})
+position()

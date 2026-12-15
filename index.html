@@ -9,12 +9,12 @@
   <link rel="canonical" href="https://ickbal.github.io/">
   <meta property="og:title" content="Iqbal Halizam — Software &amp; Security Engineer">
   <meta property="og:description" content="AI safety, blockchain security, and a little pixel cat.">
-  <meta property="og:image" content="https://ickbal.github.io/assets/preview.png">
-  <link rel="preload" href="assets/plex-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:image" content="https://ickbal.github.io/assets/preview.png?v=2">
+  <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.theme==='night')document.documentElement.dataset.theme='night'}catch{}</script>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="game.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="game.js?v=2"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,26 +30,25 @@
  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
 </svg>
 <header>
-  <a class="brand" href="#home" aria-label="Iqbal Halizam, home"><img width="40" height="36" src="assets/cat.svg" alt=""></a>
+  <a class="brand" href="#home" aria-label="Iqbal Halizam, home"><img width="34" height="31" src="assets/cat.svg" alt="">Iqbal Halizam</a>
   <nav aria-label="Portfolio">
-    <a href="#home" aria-current="page">/home</a>
-    <a href="#work">/work</a>
-    <a href="#projects">/projects</a>
+    <a href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="resume.pdf">Résumé <svg class="arrow"><use href="#arrow"/></svg></a>
   </nav>
   <button class="icon" id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
 </header>
 <main>
   <section id="home" aria-labelledby="intro">
-    <h1 id="intro">Hi, I’m Iqbal.<span class="cursor"></span></h1>
+    <h1 id="intro">Hi, I’m <em>Iqbal</em>.<svg viewBox="0 0 50 50" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5 29Q2 21 8 5Q13 -3 16 5Q11 21 5 29 M15 34Q20 18 35 10Q44 8 40 16Z M21 42Q33 34 45 35Q53 39 45 42Z"/></svg></h1>
     <div class="bio">
-      <p>I’m a software and security engineer. I work with the Frontier Red Team at <a href="#anthropic">Anthropic</a> to evaluate the safety of new AI models.</p>
-      <p>Previously, I helped investigate blockchain incidents at <a href="#zeroshadow">zeroShadow</a>. I’ve also built tools for banking teams and written firmware for a car’s rear wing.</p>
+      <p>I’m a software and security engineer working on AI safety with the Frontier Red Team at <a href="#anthropic"><i class="mark a" aria-hidden="true"></i>Anthropic</a>. Previously, I helped investigate blockchain incidents at <a href="#zeroshadow"><i class="mark z" aria-hidden="true"></i>zeroShadow</a>.</p>
     </div>
     <div class="socials">
-      <a href="mailto:iqbalhalizam@gmail.com"><svg><use href="#mail"/></svg>Email</a>
+      <a href="mailto:iqbalhalizam@gmail.com"><svg><use href="#mail"/></svg>Get in touch</a>
       <a href="https://github.com/ickbal"><svg><use href="#github"/></svg>GitHub</a>
       <a href="https://www.linkedin.com/in/Iqbal-halizam/"><svg><use href="#linkedin"/></svg>LinkedIn</a>
-      <a href="resume.pdf"><svg><use href="#file"/></svg>Résumé<svg class="arrow"><use href="#arrow"/></svg></a>
     </div>
     <div class="game" role="group" aria-label="Skyline Run, a jumping game">
       <button class="stage" aria-label="Play Skyline Run. Jump over cones with Space or a tap. Press P to pause.">
@@ -58,7 +57,7 @@
       <div class="controls">
         <button id="play">
           <svg class="pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-.1 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>
-          <span id="prompt">Press <kbd>Space</kbd> or tap to play</span>
+          <span id="prompt">Play Skyline Run</span>
         </button>
         <span class="hint">Space or tap to jump</span>
         <span id="score" aria-live="polite"></span>
@@ -68,59 +67,43 @@
     </div>
   </section>
   <section id="work" aria-labelledby="experience">
-    <h1 id="experience">Work<span class="cursor"></span></h1>
+    <div class="sectiontop"><h2 id="experience">Experience</h2><a class="more" href="resume.pdf">Résumé <svg class="arrow"><use href="#arrow"/></svg></a></div>
     <article id="anthropic">
-      <h2>Anthropic</h2><span>Jan 2026 – Present</span>
-      <h3>Frontier Red Team</h3>
-      <p>I evaluate how frontier AI models respond to requests that could lead to misuse. My focus is on identifying where the models’ safety measures fall short.</p>
+      <details open><summary><i class="mark a" aria-hidden="true"></i><span><strong>Anthropic</strong><small>Frontier Red Team</small></span><time>Jan 2026 – Present</time><b></b></summary>
+      <p>I test how new AI models respond to requests that could lead to misuse and document where their safeguards fall short.</p></details>
     </article>
     <article id="zeroshadow">
-      <h2>zeroShadow</h2><span>Mar 2025 – Jan 2026</span>
-      <h3>Blockchain Security Junior Engineer</h3>
-      <p>I analyzed smart contracts across EVM networks and Solana, monitored wallets and treasuries, and helped investigate security incidents.</p>
+      <details><summary><i class="mark z" aria-hidden="true"></i><span><strong>zeroShadow</strong><small>Blockchain Security Junior Engineer</small></span><time>Mar 2025 – Jan 2026</time><b></b></summary>
+      <p>I analyzed smart contracts across EVM networks and Solana, monitored wallets and treasuries, and helped investigate security incidents.</p></details>
     </article>
     <article>
-      <h2>Association Bank Malaysia</h2><span>Aug – Nov 2025</span>
-      <h3>Research Intern</h3>
-      <p>I built a platform that let staff automate workflows using several AI providers. It cut manual processing time by about 60%.</p>
+      <details><summary><i class="mark b" aria-hidden="true"></i><span><strong>Association Bank Malaysia</strong><small>Research Intern</small></span><time>Aug – Nov 2025</time><b></b></summary>
+      <p>I built a platform that let staff automate workflows using several AI providers. It cut manual processing time by about 60%.</p></details>
     </article>
     <article>
-      <h2>Papaya Autohaus</h2><span>Jan – May 2025</span>
-      <h3>Software Development Contractor</h3>
-      <p>I wrote firmware for an ESP32-S3 controller that used live vehicle data to adjust a car’s rear wing and track its position.</p>
+      <details><summary><i class="mark p" aria-hidden="true"></i><span><strong>Papaya Autohaus</strong><small>Software Development Contractor</small></span><time>Jan – May 2025</time><b></b></summary>
+      <p>I wrote firmware for an ESP32-S3 controller that used live vehicle data to adjust a car’s rear wing and track its position.</p></details>
     </article>
     <article>
-      <h2>ASEAN Digital Innovation Hub</h2><span>2024</span>
-      <h3>AI Research Intern</h3>
-      <p>I prepared datasets, validated models, and ran cloud tests for a regional AI research initiative.</p>
+      <details><summary><i class="mark h" aria-hidden="true"></i><span><strong>ASEAN Digital Innovation Hub</strong><small>AI Research Intern</small></span><time>2024</time><b></b></summary>
+      <p>I prepared datasets, validated models, and ran cloud tests for a regional AI research initiative.</p></details>
     </article>
-    <a class="more" href="resume.pdf">View résumé <svg class="arrow"><use href="#arrow"/></svg></a>
   </section>
   <section id="projects" aria-labelledby="selection">
-    <h1 id="selection">Projects<span class="cursor"></span></h1>
-    <article>
-      <h2>Customer support assistant</h2>
-      <p>I built a chatbot that used GPT-4o and LangChain to identify what customers needed and respond to their questions. It cut resolution time by 40%.</p>
+    <div class="sectiontop"><h2 id="selection">Selected projects</h2><a class="more" href="https://github.com/ickbal">GitHub <svg class="arrow"><use href="#arrow"/></svg></a></div>
+    <div class="grid">
+      <a href="https://ickbal.github.io/oop-trainer/"><div class="tile"><img src="assets/trainer.svg" alt=""></div><h3>Java practice trainer <svg class="arrow"><use href="#arrow"/></svg></h3><p>One lucky guess won’t count. Master a question by answering it twice in a row without hints.</p></a>
+      <a href="https://ickbal.github.io/integrity-insights/"><div class="tile"><img src="assets/candy.svg" alt=""></div><h3>Integrity Insights <svg class="arrow"><use href="#arrow"/></svg></h3><p>An interactive home for our short film about a campus election and a vote bought with candy.</p></a>
+      <a href="https://github.com/ickbal/Water-Usage-Trackers"><div class="tile"><img src="assets/water.svg" alt=""></div><h3>Water usage tracker <svg class="arrow"><use href="#arrow"/></svg></h3><p>Our Java app shows households how daily routines add up on their monthly water bill.</p></a>
+    </div>
+    <article><h3>Customer support assistant</h3>
+      <p>I built a chatbot with GPT-4o and LangChain that cut customer query resolution time by 40%.</p>
     </article>
-    <article>
-      <h2>Network monitoring dashboard</h2>
-      <p>I combined two neural network models to classify network traffic. The dashboard shows unusual activity as it happens and tracks how the system responds.</p>
+    <article><h3>Network monitoring dashboard</h3>
+      <p>I combined two neural networks to classify traffic and built a dashboard to show unusual activity and automated responses in real time.</p>
     </article>
-    <article>
-      <h2><a href="https://ickbal.github.io/oop-trainer/">Java practice trainer <svg class="arrow"><use href="#arrow"/></svg></a></h2>
-      <p>A study tool for object-oriented programming. It tracks which questions you can answer twice in a row without hints and shows your progress by topic.</p>
-    </article>
-    <article>
-      <h2><a href="https://github.com/ickbal/Water-Usage-Trackers">Water usage tracker <svg class="arrow"><use href="#arrow"/></svg></a></h2>
-      <p>A Java console app our team built to track household water use. It turns daily entries into monthly estimates and compares them with a family’s savings goals.</p>
-    </article>
-    <article>
-      <h2><a href="https://ickbal.github.io/integrity-insights/">Integrity Insights <svg class="arrow"><use href="#arrow"/></svg></a></h2>
-      <p>An interactive site for a student short film about a campus election, a piece of candy, and the price of a vote.</p>
-    </article>
-    <a class="more" href="https://github.com/ickbal">More on GitHub <svg class="arrow"><use href="#arrow"/></svg></a>
   </section>
 </main>
-<footer><span>© 2026 Iqbal Halizam</span><a href="mailto:iqbalhalizam@gmail.com">iqbalhalizam@gmail.com <svg class="arrow"><use href="#arrow"/></svg></a></footer>
+<footer><a href="mailto:iqbalhalizam@gmail.com">iqbalhalizam@gmail.com <svg class="arrow"><use href="#arrow"/></svg></a><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
