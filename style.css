@@ -165,4 +165,4 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;margin-top:66px}
 @media(max-width:350px){
  .sectiontop h2{font-size:33px}
 }
-.bio a{display:inline;white-space:nowrap}.bio .mark{vertical-align:-.16em;margin-right:.3em}
+.bio a{display:inline;white-space:nowrap}.bio .mark{vertical-align:middle;position:relative;top:-.06em;margin-right:.3em}
