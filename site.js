@@ -13,7 +13,7 @@ function reveal() {
   const article = document.getElementById(location.hash.slice(1))
   const details = article?.querySelector(':scope > details')
   if (details) details.open = true
-  if (article && article.id !== 'home') window.parkGame()
+  if (article && !['home','safety-shift'].includes(article.id)) one('#shift').close()
 }
 window.addEventListener('hashchange',reveal)
 document.querySelectorAll('.bio a').forEach(a=>a.onclick=()=>{one(a.hash+' details').open=true})

@@ -49,20 +49,14 @@ h1 svg{position:absolute;width:.44em;height:.44em;top:.04em;right:-.48em;color:v
 .socials svg{width:18px;height:18px}
 .game{position:relative;isolation:isolate}
 .stage{width:100%;overflow:hidden;border-radius:19px;touch-action:manipulation;box-shadow:0 2px 4px #2913360d,0 12px 30px -16px #39163844}
-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:var(--sky) center/100% 100% no-repeat}
+.stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:var(--sky) center/100% 100% no-repeat}
 .controls{position:absolute;top:18px;left:18px;right:18px;gap:8px;font-size:13px;letter-spacing:-.015em;color:#fff;pointer-events:none}
-.controls button,#score:not(:empty),.hint{pointer-events:auto;background:#201b35b8;backdrop-filter:blur(9px);border:1px solid #ffffff40;border-radius:32px;height:36px;color:white}
+.controls button{pointer-events:auto;background:#201b35b8;backdrop-filter:blur(9px);border:1px solid #ffffff40;border-radius:32px;height:36px;color:white}
 .controls button:hover{background:#181429}
 .controls svg{width:18px;height:18px}
 #play{gap:8px;padding:0 14px;font-weight:600}
 #play .pad{width:19px;height:19px}
 #sound{margin-left:auto}
-#score:not(:empty),.hint{padding:0 13px;line-height:34px}
-kbd,.hint,#score:empty{display:none}
-.game[data-state=running] .hint{display:block}
-.game.big{position:fixed;inset:0;z-index:2;background:#191722;display:grid;place-items:center}
-.game.big .stage{width:min(100vw,100dvh * 400 / 144);border-radius:0}
-body:has(.game.big){overflow:hidden}
 #work,#projects,footer{max-width:850px;margin:100px auto 0;scroll-margin-top:45px;text-align:left}
 .sectiontop,footer{display:flex;align-items:center;justify-content:space-between}
 .sectiontop{margin-bottom:28px}
@@ -121,14 +115,13 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;margin-top:66px}
  .socials a{gap:5px}
  .socials a:first-child{padding:0 14px}
  .socials svg{width:16px;height:16px}
- .game:not(.big) canvas{width:127%;flex:none}
- .game:not(.big) .stage{justify-content:flex-start;border-radius:13px}
+ .game canvas{width:127%;flex:none}
+ .game .stage{justify-content:flex-start;border-radius:13px}
  .controls{top:9px;left:9px;right:9px;gap:5px;font-size:11px}
- .controls button,#score:not(:empty){height:30px;line-height:28px}
+ .controls button{height:30px;line-height:28px}
  .controls .icon{width:30px}
  .controls svg{width:16px;height:16px}
  #play{padding:0 10px;gap:5px}
- .game[data-state=running] .hint{display:none}
  summary{grid-template-columns:auto 1fr auto;row-gap:4px}
  summary .mark,summary b{grid-row:1/3}
  summary b{grid-column:3}
@@ -159,9 +152,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;margin-top:66px}
  .socials{margin:22px 0 32px}
 }
 .mark:before{display:grid;place-items:center;line-height:1}
-@media(max-width:570px){
- .game.big .controls{top:max(12px,50% - 18vw - 52px)}
-}
 @media(max-width:350px){
  .sectiontop h2{font-size:33px}
 }

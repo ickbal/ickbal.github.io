@@ -12,9 +12,10 @@
   <meta property="og:image" content="https://ickbal.github.io/assets/preview.png?v=2">
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.theme==='night')document.documentElement.dataset.theme='night'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="game.js?v=2"></script>
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="shift.css">
+  <script type="module" src="game.js?v=4"></script>
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,6 +29,13 @@
  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/></symbol>
  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9A7 7 0 0 0 5 8c0 5 4 5 4 9Zm1 4h4"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M4 10h11a5 5 0 0 1 0 10H9M10 4l-6 6 6 6"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+ <symbol id="pull" viewBox="0 0 24 24"><path d="M2 5v9a10 8 0 0 0 20 0V5h-6v9a4 3 0 0 1-8 0V5ZM2 9h6m8 0h6"/></symbol>
+ <symbol id="levels" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 </svg>
 <header>
   <a class="brand" href="#home" aria-label="Iqbal Halizam, home"><img width="34" height="31" src="assets/cat.svg" alt="">Iqbal Halizam</a>
@@ -50,17 +58,15 @@
       <a href="https://github.com/ickbal"><svg><use href="#github"/></svg>GitHub</a>
       <a href="https://www.linkedin.com/in/Iqbal-halizam/"><svg><use href="#linkedin"/></svg>LinkedIn</a>
     </div>
-    <div class="game" role="group" aria-label="Skyline Run, a jumping game">
-      <button class="stage" aria-label="Play Skyline Run. Jump over cones with Space or a tap. Press P to pause.">
+    <div class="game" id="safety-shift" role="group" aria-label="Safety Shift, an AI safety puzzle">
+      <button class="stage" aria-label="Play Safety Shift, an AI safety puzzle.">
         <canvas width="400" height="144">Sunset over a waterfront city with a black cat on the promenade.</canvas>
       </button>
       <div class="controls">
         <button id="play">
           <svg class="pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-.1 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>
-          <span id="prompt">Play Skyline Run</span>
+          <span id="prompt">Play Safety Shift</span>
         </button>
-        <span class="hint">Space or tap to jump</span>
-        <span id="score" aria-live="polite"></span>
         <button id="sound" class="icon" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><use href="#speaker"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
         <button id="expand-button" class="icon" aria-label="Expand game"><svg><use href="#expand"/></svg></button>
       </div>
@@ -105,5 +111,53 @@
   </section>
 </main>
 <footer><a href="mailto:iqbalhalizam@gmail.com">iqbalhalizam@gmail.com <svg class="arrow"><use href="#arrow"/></svg></a><a href="#home">Back to top ↑</a></footer>
+<dialog id="shift" aria-labelledby="shift-title">
+  <div class="shell">
+    <div class="toolbar">
+      <div id="shift-title"><img src="assets/cat.svg" width="28" height="26" alt="">Safety Shift<span>AI safety puzzles</span></div>
+      <button id="missions"><svg><use href="#levels"/></svg><span>Levels</span></button>
+      <button id="volume" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><use href="#speaker"/><path d="m16 10 5 5m0-5-5 5"/></svg></button>
+      <button id="resize" aria-label="Expand game"><svg><use href="#expand"/></svg></button>
+      <button id="exit" aria-label="Close game"><svg><use href="#cross"/></svg></button>
+    </div>
+    <div id="mission">
+      <div class="brief">
+        <div id="category"></div>
+        <h2 id="case-name"></h2>
+        <p id="rule"></p>
+        <div id="replies" role="group" aria-label="AI replies"></div>
+        <div class="legend"><span><b>✓</b> Send</span><span><b>!</b> Review</span></div>
+      </div>
+      <div id="board" tabindex="0" role="application" aria-label="Puzzle board. Use arrow keys or WASD to move the cat." aria-describedby="rule status">
+        <canvas id="floor" width="224" height="192" aria-hidden="true"></canvas>
+        <div id="tiles"></div>
+      </div>
+      <div class="guide">
+        <div id="status" role="status" aria-live="polite"></div>
+        <div class="meter"><span id="moves"></span><span id="best"></span></div>
+      </div>
+      <div class="actions">
+        <button id="undo" title="Undo (Z)"><svg><use href="#back"/></svg>Undo</button>
+        <button id="reset" title="Restart level (R)"><svg><use href="#restart"/></svg>Reset</button>
+        <button id="tether" title="Pull a block (Space)" aria-pressed="false"><svg><use href="#pull"/></svg>Pull <span></span></button>
+        <button id="hint" title="Show the next move (H)"><svg><use href="#bulb"/></svg>Hint</button>
+      </div>
+      <div id="result" hidden>
+        <div id="award"></div>
+        <h2 id="outcome" tabindex="-1"></h2>
+        <p id="lesson"></p>
+        <div id="stats"></div>
+        <button class="primary" id="next"><span>Next level</span><svg><use href="#go"/></svg></button>
+        <button id="replay">Replay level</button>
+      </div>
+    </div>
+    <div id="atlas" hidden>
+      <div class="chapter">Safety Shift</div>
+      <h2 id="menu-heading" tabindex="-1">Choose a level</h2>
+      <div id="cases"></div>
+      <p id="progress"></p>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
