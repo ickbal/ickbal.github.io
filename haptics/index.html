@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eae9e5">
+<title>Haptics · ickbal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 25%,#faf9f5,#e4e3de);color:#252522;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(90vw,396px);margin:32px 0;text-align:center}
+section{background:linear-gradient(145deg,#faf9f5,#eeede8);padding:30px 8% 24px;border:1px solid #ceccc5;border-radius:38px;box-shadow:inset 0 2px 2px white,0 3px #d2d0c9,0 4px #bbb9b2,0 9px 14px #34312215,0 30px 50px -14px #34312230}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:32px;letter-spacing:-1.6px;margin:0;font-weight:650}
+.vents{width:55px;height:22px;background:radial-gradient(circle,#393934 1.6px,#bcbab1 2px,transparent 2.5px) 0 0/8px 8px}
+p{color:#65645f;font-size:15px;line-height:1.5;margin:7px 0 0;text-align:left}
+.dial{width:90%;aspect-ratio:1;margin:32px auto;position:relative;display:grid;place-items:center}
+.dial:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#99978f 0deg 1deg,transparent 1deg 6deg);border-radius:50%;mask:radial-gradient(closest-side,transparent 92%,black 93%)}
+label{position:relative;display:grid;place-items:center;width:84%;aspect-ratio:1;border-radius:50%;background:#282723;box-shadow:0 2px 1px white,0 -2px 2px #96948e,inset 0 6px 9px #000;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+input{position:absolute;opacity:0;pointer-events:none}
+.face{width:93%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#fff8e9;background:radial-gradient(ellipse at 45% 0%,#ff8948,#ff5719 67%,#f64c0d);box-shadow:inset 0 3px 3px #ffbc8e,inset 0 -2px 3px #e44409,0 7px #b73006,0 10px 7px #0009;transform:translateY(-6px);transition:transform .13s,box-shadow .13s;pointer-events:none}
+svg{width:43%;filter:drop-shadow(0 2px 1px #a1300c77)}
+label:active .face,.pressed .face{transform:translateY(1px);box-shadow:inset 0 2px 4px #ffaf77,0 1px #bd3106;transition-duration:30ms}
+input:focus-visible+.face{outline:4px solid #2570ca;outline-offset:8px}
+footer{border-top:1px solid #d7d5ce;padding-top:18px}
+output{font:600 22px ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:1px}
+small{font:600 11px ui-monospace,monospace;letter-spacing:1.4px;color:#676660}
+button{font-weight:500;font-family:inherit;font-size:14px;color:inherit;border:1px solid #cfcdc6;border-radius:24px;background:#faf9f6;padding:11px 19px;box-shadow:0 2px 2px #26241e18;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+aside{margin:28px auto 0;font-size:14px;color:#62615b;line-height:1.5}
+</style>
+<main>
+<section>
+<header><h1>Haptics</h1><div class="vents"></div></header>
+<p>Tap the button to feel a tick.</p>
+<div class="dial">
+<label>
+<input type="checkbox" switch aria-label="Haptic pulse">
+<span class="face">
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="9" aria-hidden="true">
+<path d="M10 46v8M30 30v40M50 12v76M70 30v40M90 46v8"/>
+</svg>
+</span>
+</label>
+</div>
+<footer><div><output>000</output> <small>TAPS</small></div><button>Reset</button></footer>
+</section>
+<aside>Try it in Safari on iPhone with System Haptics on.</aside>
+</main>
+<script>
+const control=document.querySelector('input')
+const count=document.querySelector('output')
+const hint=document.querySelector('aside')
+const iphone=/iPhone/.test(navigator.userAgent)
+const vibrate=!iphone && navigator.maxTouchPoints>0 && typeof navigator.vibrate==='function'
+if(iphone && 'switch' in control) hint.textContent='No tick? Check System Haptics in Settings → Sounds & Haptics.'
+else if(vibrate) hint.textContent='Vibration depends on your phone settings.'
+else document.querySelector('p').textContent='Tap to preview the effect.'
+let taps=0,timer
+function display(){count.value=String(taps).padStart(3,'0')}
+control.addEventListener('change',()=>{
+  if(vibrate) navigator.vibrate(15)
+  taps++
+  display()
+  clearTimeout(timer)
+  control.parentElement.classList.add('pressed')
+  timer=setTimeout(()=>control.parentElement.classList.remove('pressed'),95)
+})
+document.querySelector('button').onclick=()=>{taps=0;display()}
+</script>
+</html>
